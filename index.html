@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trabaho Guide: Salary and Difficulty of Careers in the Philippines</title>
+<meta name="description" content="Compare estimated monthly salaries in PHP and how hard it is to learn popular careers in the Philippines. Log in to save careers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💼%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#11242e;--mute:#5b6e77;--line:#d6e1dd;--sea:#1b5a85;--palm:#1f7a5c;--mango:#f2b134;--hard:#c2492f;--f:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1a21;--card:#13262f;--ink:#e8f0ee;--mute:#93a8b0;--line:#25404b;--sea:#6fb2e0;--palm:#4cc29a;--hard:#ef7a5f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 20px 60px}
+nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{font-weight:800;font-size:1.1rem}
+.acct{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--mute)}
+a{color:var(--sea)}
+h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:800;max-width:14em}
+.lede{color:var(--mute);max-width:40em;margin:14px 0 28px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.chart h2{font-size:1.2rem;margin-bottom:2px}
+.chart p{margin:0 0 8px;color:var(--mute);font-size:.9rem}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mute);font:12px var(--f)}
+.dot{cursor:pointer;stroke:var(--card);stroke-width:2}
+#readout{min-height:1.6em;font-weight:600;margin-top:6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+button,select,input{font:600 .9rem var(--f);color:var(--ink)}
+button,select{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true].chip{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.primary{background:var(--palm);border-color:var(--palm);color:#fff}
+select{border-radius:8px}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.job h3{font-size:1.2rem}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.cat{color:var(--mute);font-size:.85rem;margin-top:2px;font-weight:400}
+.sal{font-weight:600}
+.scale{position:relative;height:8px;border-radius:4px;background:var(--line)}
+.scale i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--palm)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}
+.pips{display:flex;gap:4px}
+.pips b{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.pips b.on{background:var(--hard)}
+.pips.e b.on{background:var(--palm)}
+.how{color:var(--mute);font-size:.9rem;margin:0}
+.save{padding:4px 10px;font-size:.8rem}
+.save[aria-pressed=true]{background:var(--mango);border-color:var(--mango);color:#11242e}
+.empty{grid-column:1/-1;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px;width:min(380px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;font-weight:600;font-size:.9rem;margin-top:12px}
+input{width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.err{color:var(--hard);min-height:1.4em;font-size:.9rem;margin:10px 0 0}
+.dlgbar{display:flex;gap:8px;margin-top:10px;align-items:center;justify-content:space-between}
+.link{border:0;background:none;color:var(--sea);padding:0;text-decoration:underline}
+footer{margin-top:40px;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav>
+  <span class="brand">Trabaho Guide</span>
+  <div class="acct" id="acct"></div>
+</nav>
+<h1>What you could earn in the Philippines, and how hard it is to learn</h1>
+<p class="lede">Estimated monthly pay in Philippine pesos for popular careers, from entry level to experienced. Difficulty is rated 1 (easy to pick up) to 5 (years of study and practice). Log in to save the careers you like.</p>
+
+<section class="chart" aria-label="Salary versus difficulty chart">
+<h2>Pay versus difficulty</h2>
+<p>Each dot is a career, placed at the middle of its pay range. Tap a dot to see it.</p>
+<svg id="plot" viewBox="0 0 640 320" role="img" aria-label="Scatter chart of salary against difficulty"></svg>
+<div id="readout" aria-live="polite">Tap a dot to see the details.</div>
+</section>
+
+<div class="bar">
+  <div class="chips" id="chips" role="group" aria-label="Filter by field"></div>
+  <label style="margin:0">Sort by <select id="sort">
+    <option value="sal">Highest pay</option>
+    <option value="easy">Easiest to learn</option>
+    <option value="value">Best pay for effort</option>
+    <option value="name">Name A–Z</option>
+  </select></label>
+</div>
+<div class="grid" id="grid"></div>
+
+<footer>Figures are rough estimates from typical job postings and industry ranges, and they vary by city, company and experience. Check current listings on JobStreet, Indeed, LinkedIn and OnlineJobs.ph, and DOLE/PSA wage data, before making decisions. Foreign-employer and overseas pay can be much higher.</footer>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dtitle">Log in</h2>
+    <p class="cat" id="dnote" style="margin:6px 0 0"></p>
+    <label for="em">Email</label>
+    <input id="em" type="email" autocomplete="email" required maxlength="254">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required minlength="8" maxlength="128">
+    <p class="err" id="err" role="alert"></p>
+    <div class="dlgbar">
+      <button type="button" class="link" id="swap"></button>
+      <span><button type="button" id="cancel">Cancel</button> <button type="submit" class="primary" id="go">Log in</button></span>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const peso=n=>"₱"+Number(n).toLocaleString("en-PH");
+const mid=j=>(j.sal_min+j.sal_max)/2;
+let jobs=[],user=null,favs=new Set(),cat="All",mode="login";
+
+async function api(path,method="GET",data){
+  const r=await fetch(path,{method,headers:data?{"content-type":"application/json"}:{},body:data?JSON.stringify(data):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||"Something went wrong.");
+  return j;
+}
+async function load(){
+  try{jobs=(await api("/api/jobs")).jobs}catch(e){$("#grid").innerHTML='<p class="empty">Could not load careers. Try refreshing the page.</p>';return}
+  user=(await api("/api/me").catch(()=>({user:null}))).user;
+  favs=new Set(user?(await api("/api/favorites").catch(()=>({ids:[]}))).ids:[]);
+  acct();chips();render();plot();
+}
+function acct(){
+  $("#acct").innerHTML=user
+    ?`<span>${esc(user.email)}</span>${user.role==="admin"?'<a href="/admin">Admin</a>':""}<button id="out">Log out</button>`
+    :'<button id="in">Log in</button> <button id="up" class="primary">Sign up</button>';
+  if(user)$("#out").onclick=async()=>{await api("/api/logout","POST").catch(()=>{});user=null;favs=new Set();if(cat==="Saved")cat="All";acct();chips();render()};
+  else{$("#in").onclick=()=>openDlg("login");$("#up").onclick=()=>openDlg("register")}
+}
+function openDlg(m,note=""){
+  mode=m;const reg=m==="register";
+  $("#dtitle").textContent=reg?"Create your account":"Log in";
+  $("#go").textContent=reg?"Sign up":"Log in";
+  $("#swap").textContent=reg?"I already have an account":"Create an account";
+  $("#pw").autocomplete=reg?"new-password":"current-password";
+  $("#dnote").textContent=note||(reg?"Use at least 8 characters for your password.":"");
+  $("#err").textContent="";$("#pw").value="";
+  $("#dlg").showModal();$("#em").focus();
+}
+$("#swap").onclick=()=>openDlg(mode==="login"?"register":"login");
+$("#cancel").onclick=()=>$("#dlg").close();
+$("#form").onsubmit=async e=>{
+  e.preventDefault();$("#go").disabled=true;$("#err").textContent="";
+  try{
+    user=(await api(mode==="login"?"/api/login":"/api/register","POST",{email:$("#em").value,password:$("#pw").value})).user;
+    favs=new Set((await api("/api/favorites").catch(()=>({ids:[]}))).ids);
+    $("#dlg").close();acct();chips();render();
+  }catch(err){$("#err").textContent=err.message}
+  $("#go").disabled=false;
+};
+function chips(){
+  const cats=["All",...new Set(jobs.map(j=>j.category))];if(user)cats.push("Saved");
+  $("#chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${c==="Saved"?"Saved ("+favs.size+")":esc(c)}</button>`).join("");
+  $("#chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;chips();render()});
+}
+function list(){
+  const a=jobs.filter(j=>cat==="All"||(cat==="Saved"?favs.has(j.id):j.category===cat));
+  const f={sal:(x,y)=>mid(y)-mid(x),easy:(x,y)=>x.difficulty-y.difficulty||mid(y)-mid(x),value:(x,y)=>mid(y)/y.difficulty-mid(x)/x.difficulty,name:(x,y)=>x.name.localeCompare(y.name)}[$("#sort").value];
+  return a.sort(f);
+}
+function render(){
+  const max=Math.max(...jobs.map(j=>j.sal_max),1);
+  $("#grid").innerHTML=list().map(j=>`
+  <article class="job" id="j-${j.id}">
+    <div class="top"><div><h3>${esc(j.name)}</h3><div class="cat">${esc(j.category)} · ${esc(j.time_to_learn)} to get job-ready</div></div>
+    <button class="save" data-id="${j.id}" aria-pressed="${favs.has(j.id)}">${favs.has(j.id)?"Saved":"Save"}</button></div>
+    <div class="sal">${peso(j.sal_min)} – ${peso(j.sal_max)} <span class="cat">per month</span></div>
+    <div class="scale" aria-hidden="true"><i style="left:${j.sal_min/max*100}%;width:${(j.sal_max-j.sal_min)/max*100}%"></i></div>
+    <div class="row"><span>Difficulty ${j.difficulty} of 5</span><span class="pips ${j.difficulty<=2?"e":""}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<b class="${i<=j.difficulty?"on":""}"></b>`).join("")}</span></div>
+    <p class="how">${esc(j.how_to_start)}</p>
+  </article>`).join("")||`<p class="empty">${cat==="Saved"?"You have not saved any careers yet. Use Save on a card.":"No careers match this filter."}</p>`;
+  document.querySelectorAll(".save").forEach(b=>b.onclick=async()=>{
+    if(!user)return openDlg("login","Log in or sign up to save careers.");
+    try{const r=await api("/api/favorites","POST",{job_id:Number(b.dataset.id)});r.saved?favs.add(Number(b.dataset.id)):favs.delete(Number(b.dataset.id));chips();render()}catch(e){alert(e.message)}
+  });
+}
+function plot(){
+  const W=640,H=320,L=56,R=16,T=12,B=40;
+  const ymax=Math.max(20000,Math.ceil(Math.max(...jobs.map(mid),0)/20000)*20000);
+  const x=d=>L+(d-.6)/4.8*(W-L-R), y=v=>H-B-v/ymax*(H-B-T);
+  let s="";
+  for(let i=1;i<=5;i++){const v=ymax/5*i;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${Math.round(v/1000)}k</text>`}
+  for(let d=1;d<=5;d++)s+=`<text x="${x(d)}" y="${H-B+20}" text-anchor="middle">${d}</text>`;
+  s+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Difficulty to learn (1 easy, 5 hard)</text><text transform="translate(12 ${H/2}) rotate(-90)" text-anchor="middle">Monthly pay midpoint (₱)</text>`;
+  const seen={};
+  jobs.forEach(j=>{
+    seen[j.difficulty]=(seen[j.difficulty]||0)+1;
+    const col=j.difficulty<=2?"var(--palm)":j.difficulty===3?"var(--sea)":"var(--hard)";
+    s+=`<circle class="dot" tabindex="0" role="button" aria-label="${esc(j.name)}" data-id="${j.id}" cx="${x(j.difficulty)+((seen[j.difficulty]%3)-1)*10}" cy="${y(mid(j))}" r="8" fill="${col}"/>`;
+  });
+  $("#plot").innerHTML=s;
+  $("#plot").querySelectorAll(".dot").forEach(c=>{
+    const show=()=>{const j=jobs.find(k=>k.id==c.dataset.id);$("#readout").textContent=`${j.name}: ${peso(j.sal_min)} – ${peso(j.sal_max)} per month, difficulty ${j.difficulty} of 5`};
+    c.onclick=show;c.onfocus=show;c.onmouseenter=show;
+    c.onkeydown=e=>{if(e.key==="Enter"){cat="All";chips();render();const el=$("#j-"+c.dataset.id);el&&el.scrollIntoView({behavior:"smooth"})}};
+  });
+}
+$("#sort").onchange=render;
+load();
+</script>
+</body>
+</html>

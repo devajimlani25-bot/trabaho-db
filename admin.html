@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin · Trabaho Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#11242e;--mute:#5b6e77;--line:#d6e1dd;--sea:#1b5a85;--palm:#1f7a5c;--mango:#f2b134;--hard:#c2492f;--f:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1a21;--card:#13262f;--ink:#e8f0ee;--mute:#93a8b0;--line:#25404b;--sea:#6fb2e0;--palm:#4cc29a;--hard:#ef7a5f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 20px 60px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+h1{font-size:2rem;margin:0}h2{font-size:1.2rem;margin:0 0 12px}
+a{color:var(--sea)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px}
+button,select,input{font:600 .9rem var(--f);color:var(--ink)}
+button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.primary{background:var(--palm);border-color:var(--palm);color:#fff}
+button.danger{color:var(--hard);border-color:var(--hard)}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+label{display:block;font-weight:600;font-size:.85rem}
+input,select{width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.full{grid-column:1/-1}
+.msg{min-height:1.4em;margin:10px 0 0;font-size:.9rem}
+.msg.bad{color:var(--hard)}.msg.ok{color:var(--palm)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.acts{display:flex;gap:6px}
+#gate form{max-width:360px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav><h1>Admin</h1><div><a href="/">Back to site</a> <button id="out" hidden>Log out</button></div></nav>
+
+<section id="gate" hidden>
+  <h2>Admin login</h2>
+  <p id="denied" hidden>This account is not an admin. Log out and sign in with the admin email.</p>
+  <form id="lf">
+    <label>Email<input id="em" type="email" required autocomplete="email"></label><br>
+    <label>Password<input id="pw" type="password" required autocomplete="current-password"></label>
+    <p class="msg bad" id="lerr" role="alert"></p>
+    <button class="primary" type="submit">Log in</button>
+  </form>
+</section>
+
+<div id="panel" hidden>
+<section>
+  <h2 id="ftitle">Add a career</h2>
+  <form id="jf" class="fg">
+    <input type="hidden" id="jid">
+    <label>Name<input id="n" required maxlength="100"></label>
+    <label>Category<input id="c" required maxlength="40" list="cl"></label><datalist id="cl"></datalist>
+    <label>Min pay per month (₱)<input id="lo" type="number" min="0" step="500" required></label>
+    <label>Max pay per month (₱)<input id="hi" type="number" min="0" step="500" required></label>
+    <label>Difficulty<select id="d"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label>Time to become job-ready<input id="t" required maxlength="60"></label>
+    <label class="full">How to start<input id="h" required maxlength="300"></label>
+    <div class="full"><button class="primary" type="submit" id="save">Add career</button> <button type="button" id="clear">Clear form</button>
+    <p class="msg" id="jmsg" role="status"></p></div>
+  </form>
+</section>
+
+<section>
+  <h2>Careers</h2>
+  <div class="scroll"><table><thead><tr><th>Name</th><th>Category</th><th>Pay (₱/month)</th><th>Diff.</th><th></th></tr></thead><tbody id="jt"></tbody></table></div>
+</section>
+
+<section>
+  <h2>Users</h2>
+  <div class="scroll"><table><thead><tr><th>Email</th><th>Role</th><th>Joined</th><th></th></tr></thead><tbody id="ut"></tbody></table></div>
+  <p class="msg" id="umsg" role="status"></p>
+</section>
+</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n=v=>Number(v).toLocaleString("en-PH");
+let me=null,jobs=[];
+async function api(path,method="GET",data){
+  const r=await fetch(path,{method,headers:data?{"content-type":"application/json"}:{},body:data?JSON.stringify(data):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||"Something went wrong.");
+  return j;
+}
+function say(id,t,ok){const e=$(id);e.textContent=t;e.className="msg "+(ok?"ok":"bad")}
+async function start(){
+  me=(await api("/api/me").catch(()=>({user:null}))).user;
+  $("#out").hidden=!me;
+  const admin=me&&me.role==="admin";
+  $("#gate").hidden=admin;$("#panel").hidden=!admin;
+  $("#denied").hidden=!(me&&!admin);$("#lf").hidden=!!me;
+  if(admin)refresh();
+}
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#lerr").textContent="";
+  try{await api("/api/login","POST",{email:$("#em").value,password:$("#pw").value});$("#pw").value="";start()}catch(x){$("#lerr").textContent=x.message}};
+$("#out").onclick=async()=>{await api("/api/logout","POST").catch(()=>{});start()};
+
+async function refresh(){
+  jobs=(await api("/api/jobs")).jobs;
+  $("#jt").innerHTML=jobs.map(j=>`<tr><td>${esc(j.name)}</td><td>${esc(j.category)}</td><td>${n(j.sal_min)} – ${n(j.sal_max)}</td><td>${j.difficulty}</td>
+    <td class="acts"><button data-e="${j.id}">Edit</button><button class="danger" data-d="${j.id}">Delete</button></td></tr>`).join("");
+  $("#cl").innerHTML=[...new Set(jobs.map(j=>j.category))].map(c=>`<option value="${esc(c)}">`).join("");
+  $("#jt").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>edit(Number(b.dataset.e)));
+  $("#jt").querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{
+    const j=jobs.find(k=>k.id==b.dataset.d);
+    if(!confirm(`Delete "${j.name}"? Saved copies will be removed from users' lists.`))return;
+    try{await api("/api/admin/jobs/"+j.id,"DELETE");say("#jmsg","Deleted.",true);refresh()}catch(x){say("#jmsg",x.message)}
+  });
+  try{
+    const u=(await api("/api/admin/users")).users;
+    $("#ut").innerHTML=u.map(r=>`<tr><td>${esc(r.email)}</td><td>${esc(r.role)}</td><td>${new Date(r.created_at).toLocaleDateString("en-PH")}</td>
+      <td>${r.id===me.id?"":`<button class="danger" data-u="${r.id}">Delete</button>`}</td></tr>`).join("");
+    $("#ut").querySelectorAll("[data-u]").forEach(b=>b.onclick=async()=>{
+      if(!confirm("Delete this user and their saved careers?"))return;
+      try{await api("/api/admin/users/"+b.dataset.u,"DELETE");say("#umsg","User deleted.",true);refresh()}catch(x){say("#umsg",x.message)}
+    });
+  }catch(x){say("#umsg",x.message)}
+}
+function edit(id){
+  const j=jobs.find(k=>k.id===id);
+  $("#jid").value=id;$("#n").value=j.name;$("#c").value=j.category;$("#lo").value=j.sal_min;$("#hi").value=j.sal_max;
+  $("#d").value=j.difficulty;$("#t").value=j.time_to_learn;$("#h").value=j.how_to_start;
+  $("#ftitle").textContent="Edit career";$("#save").textContent="Save changes";$("#n").focus();window.scrollTo({top:0,behavior:"smooth"});
+}
+function clearForm(){$("#jf").reset();$("#jid").value="";$("#ftitle").textContent="Add a career";$("#save").textContent="Add career"}
+$("#clear").onclick=()=>{clearForm();say("#jmsg","",true)};
+$("#jf").onsubmit=async e=>{
+  e.preventDefault();
+  const data={name:$("#n").value,category:$("#c").value,sal_min:$("#lo").value,sal_max:$("#hi").value,difficulty:$("#d").value,time_to_learn:$("#t").value,how_to_start:$("#h").value};
+  const id=$("#jid").value;
+  try{await api(id?"/api/admin/jobs/"+id:"/api/admin/jobs",id?"PUT":"POST",data);say("#jmsg",id?"Changes saved.":"Career added.",true);clearForm();refresh()}
+  catch(x){say("#jmsg",x.message)}
+};
+start();
+</script>
+</body>
+</html>
