@@ -4,13 +4,12 @@ compatibility_date = "2025-01-01"
 
 # The account that signs up with this email becomes the admin.
 [vars]
-ADMIN_EMAIL = "you@example.com"
+ADMIN_EMAIL = "devajimlani25@gmail.com"
 
-# Run: npx wrangler d1 create trabaho-db  then paste the database_id below.
 [[d1_databases]]
 binding = "DB"
-database_name = "trabaho-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_name = "trabaho_db"
+database_id = "73e6d122-7c1e-494f-8c64-7935aa3562e0"
 
 # Lets worker.js import index.html and admin.html as text.
 [[rules]]
